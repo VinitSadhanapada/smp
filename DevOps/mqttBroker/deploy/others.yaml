@@ -1,0 +1,2 @@
+kubectl create secret generic mosquitto-passwords --from-file=passwd
+kubectl create configmap mosquitto-config --from-file=mosquitto.conf

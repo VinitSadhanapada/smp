@@ -1,0 +1,1 @@
+sudo docker run -it -d --restart unless-stopped -p 1883:1883 -p 9001:9001 -v ~/workspace/mqtt/mosquitto_data:/mosquitto/data -v ~/workspace/mqtt/mosquitto_config:/mosquitto/config -v ~/workspace/mqtt/mosquitto_log/log:/mosquitto/log --name mosquitto-broker eclipse-mosquitto

@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mosquitto
+  labels:
+    app: mosquitto
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mosquitto
+  template:
+    metadata:
+      labels:
+        app: mosquitto
+    spec:
+      containers:
+      - name: mosquitto
+        image: eclipse-mosquitto:latest
+        ports:
+        - containerPort: 1883
+        - containerPort: 9001
+        volumeMounts:
+        - name: shared-data
+          mountPath: /mosquitto/data
+          subPath: mq-data
+        - name: shared-data
+          mountPath: /mosquitto/config
+          subPath: mq-config
+        - name: shared-data
+          mountPath: /mosquitto/log
+          subPath: mq-log
+        - name: password-volume
+          mountPath: /mosquitto/config/passwd
+          subPath: passwd
+        - name: config-volume
+          mountPath: /mosquitto/config
+      volumes:
+      - name: shared-data
+        persistentVolumeClaim:
+          claimName: mosquitto-pvc
+      - name: password-volume
+        secret:
+          secretName: mosquitto-passwords
+      - name: config-volume
+        configMap:
+          name: mosquitto-config
+          items:
+            - key: config.properties
+              path: mosquitto.conf

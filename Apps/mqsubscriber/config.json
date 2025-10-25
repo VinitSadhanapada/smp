@@ -1,0 +1,13 @@
+{
+    "LOG_LEVEL": "INFO",
+    "DB_SERVER_IP": "localhost",
+    "DB_USERNAME": "mfmuser",
+    "DB_PASS": "devi",
+    "DB_DB": "mfmdb",
+    "DB_PORT": 5432,
+    "MQTT_BROKER_IP": "localhost",
+    "MQTT_PORT": 1883,
+    "MQTT_USER": "mquser",
+    "MQTT_PASS": "Mahadev@123", 
+    "MQTT_TOPIC": "meter/readings"
+}

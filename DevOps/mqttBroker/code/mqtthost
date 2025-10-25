@@ -1,0 +1,1 @@
+mosquitto -c smp.conf -p 1883 -v

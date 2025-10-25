@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Container Monitor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Docker Running Containers</h1>
+    {% if containers %}
+        {% if containers[0].error %}
+            <p style="color: red;">Error: {{ containers[0].error }}</p>
+            <p>Ensure Docker is running and the Docker socket is accessible.</p>
+        {% else %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Image</th>
+                        <th>CPU Usage</th>
+                        <th>Memory Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for container in containers %}
+                        <tr>
+                            <td>{{ container.id }}</td>
+                            <td>{{ container.name }}</td>
+                            <td>{{ container.status }}</td>
+                            <td>{{ container.image }}</td>
+                            <td>{{ container.cpu_usage }}</td>
+                            <td>{{ container.memory_usage }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% else %}
+        <p>No running containers found.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,1 @@
+sudo docker run --name loki -d -v ~/workspace/loki:/mnt/config --network host --restart unless-stopped -p 3100:3100 grafana/loki:3.4.1 -config.file=/mnt/config/loki-config.yaml
