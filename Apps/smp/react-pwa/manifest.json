@@ -1,7 +1,7 @@
 {
-  "name": "React PWA",
-  "short_name": "reactpwa",
-  "description": "Starter kit for modern web applications",
+  "name": "SMP",
+  "short_name": "smp",
+  "description": "Smart Meters Platform",
   "theme_color": "#ffffff",
   "icons": [
     {

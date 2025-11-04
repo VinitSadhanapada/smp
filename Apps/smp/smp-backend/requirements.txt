@@ -1,2 +1,2 @@
 fastapi[standard-no-fastapi-cloud-cli]
-psycopg2-binary
+psycopg[binary,pool]

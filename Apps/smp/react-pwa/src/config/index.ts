@@ -1,8 +1,8 @@
-const title = 'React PWA';
+const title = 'SMP';
 
-const email = 'auther-email@gmail.com';
+const email = 'cc.ele@gmail.com';
 
-const repository = 'https://github.com/suren-atoyan/react-pwa';
+const repository = '';
 
 const dateFormat = 'MMMM DD, YYYY';
 
